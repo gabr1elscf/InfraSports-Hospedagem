@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Conheça o espaço · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/espaços.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-detalhes_espacos">
+    <header></header>
+    <main id="conteudo">
+      <a class="back-link" href="espaços.html"
+        ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar aos espaços</a
+      >
+      <p id="status-detalhes" role="status" aria-live="polite" class="status" data-state="loading">
+        Carregando espaço…
+      </p>
+      <section id="conteudo-espaco" hidden>
+        <div class="detail-heading">
+          <div>
+            <span id="tipo-espaco" class="category-badge"></span>
+            <h1 id="nome-espaco"></h1>
+            <p class="detail-location">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+              <span id="localizacao-espaco"></span>
+            </p>
+          </div>
+          <div class="detail-rating">
+            <span aria-hidden="true">★</span><strong id="avaliacao-espaco"></strong
+            ><small>Avaliação do espaço</small>
+          </div>
+        </div>
+        <div class="detail-layout">
+          <div class="detail-main">
+            <figure class="detail-image">
+              <img id="imagem-espaco" alt="Imagem do espaço" />
+              <figcaption>
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Compartilhado na
+                InfraSports
+              </figcaption>
+            </figure>
+            <section class="panel detail-description">
+              <p class="eyebrow">CONHEÇA ESSE LUGAR</p>
+              <h2>Espaço para viver o esporte.</h2>
+              <p id="descricao-espaco"></p>
+              <div class="amenities-grid">
+                <div>
+                  <h3><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Infraestrutura</h3>
+                  <ul id="infraestrutura-espaco" class="check-list"></ul>
+                </div>
+                <div>
+                  <h3>
+                    <i class="fa-solid fa-universal-access" aria-hidden="true"></i> Acessibilidade
+                  </h3>
+                  <ul id="acessibilidade-espaco" class="check-list"></ul>
+                </div>
+              </div>
+            </section>
+            <section class="gallery-section" id="galeria-espaco" hidden>
+              <div class="list-heading">
+                <h2>Outros ângulos desse lugar.</h2>
+                <span class="gallery-counter" id="contador-slide">1 / 4</span>
+              </div>
+              <div class="slideshow-container" id="slideshow">
+                <img
+                  id="imagem-slide"
+                  alt="Imagem do Parque das Mangabeiras"
+                  class="slide-imagem"
+                /><button
+                  class="botao-slide esquerda icon-button"
+                  type="button"
+                  data-slide="-1"
+                  aria-label="Imagem anterior"
+                >
+                  <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button
+                ><button
+                  class="botao-slide direita icon-button"
+                  type="button"
+                  data-slide="1"
+                  aria-label="Próxima imagem"
+                >
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </section>
+            <section class="detail-reviews">
+              <div class="list-heading">
+                <div>
+                  <p class="eyebrow">EXPERIÊNCIAS REAIS</p>
+                  <h2>Avaliações da comunidade</h2>
+                </div>
+              </div>
+              <div id="avaliacoes-espaco"></div>
+            </section>
+          </div>
+          <aside class="detail-sidebar">
+            <section class="panel visit-card">
+              <p class="eyebrow">PLANEJE SUA VISITA</p>
+              <h2>Antes de sair de casa.</h2>
+              <dl class="visit-info">
+                <div>
+                  <dt><i class="fa-solid fa-clock" aria-hidden="true"></i> Funcionamento</dt>
+                  <dd id="horario-espaco"></dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-address-book" aria-hidden="true"></i> Contato</dt>
+                  <dd id="contato-espaco"></dd>
+                </div>
+                <div>
+                  <dt><i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> CEP</dt>
+                  <dd id="cep-espaco"></dd>
+                </div>
+              </dl>
+              <div class="acoes">
+                <a class="button" id="avaliar-espaco"
+                  ><i class="fa-solid fa-star" aria-hidden="true"></i> Avaliar este espaço</a
+                ><a class="button button-secondary" id="ver-no-mapa" hidden
+                  ><i class="fa-solid fa-map" aria-hidden="true"></i> Ver no mapa</a
+                ><button type="button" id="excluir-espaco" class="button button-danger" hidden>
+                  <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Excluir espaço
+                </button>
+              </div>
+            </section>
+            <section id="temperatura-container" class="weather-card">
+              <span class="weather-icon"
+                ><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i
+              ></span>
+              <p>O tempo em Belo Horizonte</p>
+              <div class="weather-temperature">
+                <span id="temperatura">—</span><small>°C</small>
+              </div>
+              <p id="condicao">Consultando o clima…</p>
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer"
+                >Dados: Open-Meteo
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i
+              ></a>
+            </section>
+            <p class="guide-note">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Confirme horários e
+              condições de acesso antes de visitar.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/reviews.js"></script>
+    <script src="../assets/js/detalhes.js"></script>
+  </body>
+</html>

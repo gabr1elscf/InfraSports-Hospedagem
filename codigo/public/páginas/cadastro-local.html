@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Compartilhar um local · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/cadastro-local.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-cadastro-local">
+    <header></header>
+    <main id="conteudo">
+      <div class="page-heading">
+        <p class="eyebrow">CONSTRUA ESSE MOVIMENTO</p>
+        <h1>Um novo lugar. Novas possibilidades.</h1>
+        <p class="lead">
+          Compartilhe um espaço esportivo e ajude mais pessoas a descobrir a cidade.
+        </p>
+      </div>
+      <div class="contribute-layout">
+        <section class="formulario panel">
+          <form id="form-local">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>O lugar</h2>
+                <p>Os campos com * são obrigatórios.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="nome">Nome do local *</label
+                ><input type="text" id="nome" required placeholder="Como esse lugar é conhecido?" />
+              </div>
+              <div class="field">
+                <label for="tipo">Tipo de espaço *</label
+                ><select id="tipo" required>
+                  <option value="">Selecione o tipo</option>
+                  <option value="Quadra">Quadra</option>
+                  <option value="Campo">Campo</option>
+                  <option value="Ginásio">Ginásio</option>
+                  <option value="Parque">Parque</option>
+                  <option value="Praça">Praça</option>
+                  <option value="Ciclovia">Ciclovia</option>
+                  <option value="Pista de skate">Pista de skate</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="endereco">Endereço *</label
+              ><input
+                type="text"
+                id="endereco"
+                required
+                placeholder="Rua, número, bairro e cidade"
+              />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="cep">CEP (opcional)</label
+                ><input
+                  type="text"
+                  id="cep"
+                  inputmode="numeric"
+                  pattern="[0-9]{5}-?[0-9]{3}"
+                  maxlength="9"
+                  placeholder="00000-000"
+                />
+              </div>
+              <div class="field">
+                <label for="horario">Horário de funcionamento *</label
+                ><input type="text" id="horario" required placeholder="Ex.: 08:00 às 18:00" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="descricao">Descrição</label
+              ><textarea
+                id="descricao"
+                rows="4"
+                placeholder="Conte como é o local e quais atividades podem ser praticadas."
+              ></textarea>
+            </div>
+            <details class="coordinate-fields" id="coordenadas-local">
+              <summary>
+                <i class="fa-solid fa-map-pin" aria-hidden="true"></i> Posição no mapa (opcional)
+              </summary>
+              <p class="field-hint">
+                Se souber a posição exata, informe as duas coordenadas para que o local também
+                apareça no mapa.
+              </p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="latitude">Latitude</label
+                  ><input
+                    type="number"
+                    id="latitude"
+                    step="any"
+                    min="-90"
+                    max="90"
+                    placeholder="Ex.: -19.9167"
+                  />
+                </div>
+                <div class="field">
+                  <label for="longitude">Longitude</label
+                  ><input
+                    type="number"
+                    id="longitude"
+                    step="any"
+                    min="-180"
+                    max="180"
+                    placeholder="Ex.: -43.9345"
+                  />
+                </div>
+              </div>
+            </details>
+            <div class="section-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Estrutura e acessibilidade</h2>
+                <p>Informações que fazem diferença na escolha de um espaço.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="infraestrutura">Infraestrutura</label
+                ><textarea
+                  id="infraestrutura"
+                  rows="3"
+                  placeholder="Bebedouro&#10;Banheiros&#10;Estacionamento"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="acessibilidade">Acessibilidade</label
+                ><textarea
+                  id="acessibilidade"
+                  rows="3"
+                  placeholder="Rampa de acesso&#10;Banheiro adaptado"
+                ></textarea>
+              </div>
+            </div>
+            <p class="field-hint">
+              Escreva um item por linha. Informe apenas o que existe no local.
+            </p>
+            <div class="section-heading">
+              <span class="step-number">03</span>
+              <div>
+                <h2>Foto e contato</h2>
+                <p>Uma boa imagem ajuda a conhecer melhor o espaço.</p>
+              </div>
+            </div>
+            <div class="upload-field">
+              <label for="imagem">Imagem do local (opcional)</label
+              ><input
+                type="file"
+                id="imagem"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+              /><small>PNG, JPG, WebP ou GIF. Até 2 MB.</small
+              ><img id="preview" alt="Prévia da imagem do local" hidden />
+            </div>
+            <div class="field">
+              <label for="contato">Contato (telefone ou e-mail) *</label
+              ><input
+                type="text"
+                id="contato"
+                required
+                placeholder="Um contato para mais informações"
+              />
+            </div>
+            <div class="form-actions">
+              <span class="field-hint">Sua indicação ajuda toda a comunidade.</span
+              ><button type="submit">
+                Cadastrar Local <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="mensagem" role="status" aria-live="polite" class="status"></p>
+          </form>
+        </section>
+        <aside class="contribution-guide">
+          <div class="guide-photo">
+            <img
+              src="../assets/images/parque-municipal.jpg"
+              alt="Área arborizada do Parque Municipal"
+              loading="lazy"
+            /><span>Um lugar pode mudar uma rotina.</span>
+          </div>
+          <div class="panel example-guide">
+            <p class="eyebrow">UMA BOA INDICAÇÃO</p>
+            <h2>O que vale compartilhar?</h2>
+            <ul class="check-list">
+              <li>Locais reais, com endereço completo.</li>
+              <li>Atividades que podem ser praticadas.</li>
+              <li>Horários e estrutura disponível.</li>
+              <li>Condições de acesso para todas as pessoas.</li>
+            </ul>
+            <details class="example-description">
+              <summary>Ver exemplo de descrição</summary>
+              <p>
+                Parque natural com lago artificial e pista circular de 1,5 km, ideal para caminhadas
+                e piqueniques. O local possui áreas gramadas e espaços sombreados por árvores.
+              </p>
+              <dl>
+                <dt>Tipo</dt>
+                <dd>Parque Urbano</dd>
+                <dt>Localização</dt>
+                <dd>Campinas, SP</dd>
+                <dt>Horário</dt>
+                <dd>05:00 às 21:00</dd>
+              </dl>
+              <h3>Infraestrutura</h3>
+              <p>
+                Estacionamento, bebedouro, banheiros, área para piquenique e iluminação noturna.
+              </p>
+              <h3>Acessibilidade</h3>
+              <p>Rampa de acesso, piso tátil nas entradas principais e banheiro adaptado.</p>
+            </details>
+          </div>
+          <p class="guide-note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i> Mantenha todas as informações
+            completas e úteis para quem vai utilizar o local.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/cadastro-local.js"></script>
+  </body>
+</html>

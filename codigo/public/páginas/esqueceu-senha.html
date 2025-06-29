@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Recuperar acesso · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-esqueceu-senha">
+    <header></header>
+    <main id="conteudo">
+      <div class="auth-layout">
+        <aside class="auth-story">
+          <span class="eyebrow light">VIVA O ESPORTE. VIVA A CIDADE.</span>
+          <h2>Um novo acesso.<br /><em>Os mesmos caminhos.</em></h2>
+          <p>Recupere sua conta para continuar descobrindo lugares e experiências na sua cidade.</p>
+          <div class="auth-story-bottom">
+            <span class="location-chip"
+              ><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Belo Horizonte, MG</span
+            >
+            <p>Mais movimento.<br />Mais possibilidades.</p>
+          </div>
+        </aside>
+        <section class="auth-card panel">
+          <span class="feature-icon"><i class="fa-solid fa-key" aria-hidden="true"></i></span>
+          <p class="eyebrow">VAMOS AJUDAR VOCÊ</p>
+          <h1 id="titulo-senha">Esqueceu sua senha?</h1>
+          <p id="orientacao-senha" class="muted">
+            Informe seu e-mail para receber instruções de recuperação.
+          </p>
+          <form id="recuperarForm">
+            <div id="campo-email">
+              <div class="field">
+                <label for="email">E-mail</label
+                ><input
+                  id="email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  placeholder="voce@exemplo.com"
+                />
+              </div>
+            </div>
+            <div id="campo-senha" hidden>
+              <div class="field">
+                <label for="nova-senha">Nova senha</label>
+                <div class="password-field">
+                  <input
+                    id="nova-senha"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    maxlength="200"
+                    aria-describedby="hint-nova-senha"
+                  /><button
+                    type="button"
+                    class="icon-button password-toggle"
+                    data-toggle-password="nova-senha"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false"
+                  >
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <small class="field-hint" id="hint-nova-senha"
+                  >Use pelo menos 8 caracteres. Espaços também são aceitos.</small
+                >
+              </div>
+            </div>
+            <button type="submit">
+              Confirmar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </form>
+          <p id="mensagemSenha" role="status" aria-live="polite" class="status"></p>
+          <a class="auth-back" href="login.html"
+            ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao login</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/esqueceu-senha.js"></script>
+  </body>
+</html>

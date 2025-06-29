@@ -1,0 +1,13 @@
+desktop.ini
+Icon?
+.DS_Store
+.vscode/
+node_modules/
+codigo/node_modules/
+codigo/.local/
+codigo/test-results/
+codigo/playwright-report/
+.env
+*.log
+__pycache__/
+*.py[cod]

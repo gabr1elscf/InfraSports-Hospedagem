@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Mapa interativo · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/mapa.css" />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-mapa">
+    <header></header>
+    <main id="conteudo">
+      <div class="page-heading">
+        <p class="eyebrow">ENCONTRE SEU CAMINHO</p>
+        <h1>A cidade, ponto a ponto.</h1>
+        <p class="lead">
+          Explore ciclovias, estações de bicicleta e espaços esportivos e planeje seu próximo
+          movimento.
+        </p>
+      </div>
+      <section class="map-workspace panel" aria-label="Explorar o mapa">
+        <aside class="map-sidebar">
+          <form id="busca-mapa">
+            <label for="search-input">Qual é o seu próximo destino?</label>
+            <div class="search-control">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+              ><input
+                id="search-input"
+                type="search"
+                aria-label="Buscar local no mapa"
+                placeholder="Nome de um local"
+              /><button type="submit" aria-label="Buscar">
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </form>
+          <fieldset class="map-categories">
+            <legend>O que você quer encontrar?</legend>
+            <div id="filtros-mapa"></div>
+          </fieldset>
+          <details class="map-results" open>
+            <summary>
+              Locais na cidade <span id="quantidade-mapa" class="count-badge">…</span>
+            </summary>
+            <div id="locais-mapa" class="map-list" aria-live="polite">
+              <p class="empty-inline">Carregando locais…</p>
+            </div>
+          </details>
+          <a class="map-contribute" href="cadastro-local.html"
+            ><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Conhece outro lugar?
+            Compartilhe.</a
+          >
+        </aside>
+        <div class="map-stage">
+          <div class="map-topbar">
+            <span
+              ><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Belo Horizonte, MG</span
+            ><button
+              type="button"
+              id="centralizar-mapa"
+              class="button button-small button-secondary"
+            >
+              <i class="fa-solid fa-expand" aria-hidden="true"></i> Visão geral
+            </button>
+          </div>
+          <div
+            id="map"
+            role="region"
+            aria-label="Mapa interativo de espaços esportivos de Belo Horizonte"
+            tabindex="0"
+          ></div>
+          <div class="map-loading" id="carregando-mapa">
+            <span class="spinner"></span>Carregando mapa…
+          </div>
+          <div class="map-bottom">
+            <p id="status-mapa" role="status" aria-live="polite" class="status status-compact"></p>
+            <button
+              type="button"
+              id="recarregar-mapa"
+              class="button button-small button-secondary"
+              hidden
+            >
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Tentar novamente
+            </button>
+          </div>
+        </div>
+      </section>
+      <p class="map-footnote">
+        <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i> Arraste para explorar, use + e −
+        para aproximar e selecione um marcador para saber mais.
+        <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer"
+          >Reportar um problema no mapa</a
+        >
+      </p>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script src="/vendor/leaflet-markercluster/leaflet.markercluster-global.js"></script>
+    <script src="../assets/js/map-config.js"></script>
+    <script src="../assets/js/mapa.js"></script>
+  </body>
+</html>

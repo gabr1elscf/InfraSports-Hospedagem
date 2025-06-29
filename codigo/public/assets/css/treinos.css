@@ -1,0 +1,123 @@
+.training-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+}
+.training-layout > .panel {
+  padding: 32px;
+}
+.workout-list {
+  display: grid;
+  gap: 16px;
+}
+.treino {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+.treino::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: #a8c2a0;
+}
+.treino h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+.treino p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.treino p:last-child {
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .training-layout {
+    gap: 24px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .field-grid-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .training-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .training-layout > .panel {
+    padding: 24px;
+  }
+  .workout-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workout-list .empty-state {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 550px) {
+  .workout-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.training-extra {
+  border: 1px solid var(--line);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 8px 0 22px;
+  background: #f7f9f3;
+}
+.training-extra summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+.training-extra > p {
+  margin: 14px 0;
+}
+.workout-count {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  font-size: 12px;
+  vertical-align: middle;
+  letter-spacing: 0;
+}
+.workout-modality {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  background: var(--green-soft);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.workout-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.workout-metrics span {
+  font-size: 10px;
+  color: var(--muted);
+  background: #f5f7f0;
+  padding: 4px 8px;
+  border-radius: 6px;
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Entrar · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-login">
+    <header></header>
+    <main id="conteudo">
+      <div class="auth-layout">
+        <aside class="auth-story">
+          <span class="eyebrow light">VIVA O ESPORTE. VIVA A CIDADE.</span>
+          <h2>Seu esporte.<br />Seu ritmo.<br /><em>Sua cidade.</em></h2>
+          <p>Salve seus lugares favoritos, organize seus treinos e compartilhe suas descobertas.</p>
+          <div class="auth-story-bottom">
+            <span class="location-chip"
+              ><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Belo Horizonte, MG</span
+            >
+            <p>Mais movimento.<br />Mais possibilidades.</p>
+          </div>
+        </aside>
+        <section class="auth-card panel">
+          <p class="eyebrow">SUA CONTA INFRASPORTS</p>
+          <h1>Bom ter você por aqui.</h1>
+          <p class="muted">Entre e continue seu próximo movimento.</p>
+          <form id="loginForm">
+            <div class="field">
+              <label for="login">Nome de usuário</label
+              ><input
+                id="login"
+                type="text"
+                name="login"
+                required
+                autocomplete="username"
+                placeholder="Seu nome de usuário"
+              />
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label>
+              <div class="password-field">
+                <input
+                  id="senha"
+                  type="password"
+                  name="senha"
+                  autocomplete="current-password"
+                  required
+                /><button
+                  type="button"
+                  class="icon-button password-toggle"
+                  data-toggle-password="senha"
+                  aria-label="Mostrar senha"
+                  aria-pressed="false"
+                >
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <div class="login-links"><a href="esqueceu-senha.html">Esqueceu a senha?</a></div>
+            <button type="submit">
+              Entrar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p id="mensagemErro" role="status" aria-live="polite" class="status"></p>
+          </form>
+          <div class="auth-divider"><span>Primeira vez por aqui?</span></div>
+          <a class="button button-secondary" href="cadastro-atleta.html">Cadastrar-se</a
+          ><a class="auth-back" href="../home-page.html"
+            ><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao início</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/login-app.js"></script>
+  </body>
+</html>

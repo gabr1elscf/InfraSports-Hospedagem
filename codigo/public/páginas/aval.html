@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Avaliações · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/aval.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-aval">
+    <header></header>
+    <main id="conteudo">
+      <div class="page-heading">
+        <p class="eyebrow">EXPERIÊNCIAS QUE CONECTAM</p>
+        <h1>Sua experiência faz diferença.</h1>
+        <p class="lead">Ajude outras pessoas a escolher o próximo lugar para se movimentar.</p>
+      </div>
+      <div class="reviews-layout">
+        <section class="avaliacao-area panel">
+          <div class="section-heading">
+            <span class="feature-icon"
+              ><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i
+            ></span>
+            <div>
+              <h2>Deixe sua avaliação</h2>
+              <p>Como foi a sua experiência?</p>
+            </div>
+          </div>
+          <form id="avaliacaoForm">
+            <div class="field">
+              <label for="local-avaliacao">Local avaliado</label
+              ><select id="local-avaliacao" required>
+                <option value="">Selecione um local</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="usuario">Sua avaliação será publicada como</label
+              ><input
+                type="text"
+                id="usuario"
+                readonly
+                placeholder="Entre na sua conta para avaliar"
+              />
+            </div>
+            <fieldset class="rating-field">
+              <legend>Que nota você dá para esse lugar?</legend>
+              <div class="estrelas" role="radiogroup" aria-label="Avaliação por estrelas">
+                <button
+                  type="button"
+                  class="estrela"
+                  data-valor="1"
+                  role="radio"
+                  aria-label="1 estrela"
+                  aria-checked="false"
+                >
+                  ★</button
+                ><button
+                  type="button"
+                  class="estrela"
+                  data-valor="2"
+                  role="radio"
+                  aria-label="2 estrelas"
+                  aria-checked="false"
+                >
+                  ★</button
+                ><button
+                  type="button"
+                  class="estrela"
+                  data-valor="3"
+                  role="radio"
+                  aria-label="3 estrelas"
+                  aria-checked="false"
+                >
+                  ★</button
+                ><button
+                  type="button"
+                  class="estrela"
+                  data-valor="4"
+                  role="radio"
+                  aria-label="4 estrelas"
+                  aria-checked="false"
+                >
+                  ★</button
+                ><button
+                  type="button"
+                  class="estrela"
+                  data-valor="5"
+                  role="radio"
+                  aria-label="5 estrelas"
+                  aria-checked="false"
+                >
+                  ★
+                </button>
+              </div>
+              <p class="field-hint" id="nota-descricao" aria-live="polite">
+                Selecione de 1 a 5 estrelas.
+              </p>
+            </fieldset>
+            <div class="field">
+              <label for="comentario">Conte sua experiência</label
+              ><textarea
+                id="comentario"
+                rows="5"
+                maxlength="3000"
+                required
+                placeholder="Como é a estrutura? O acesso é fácil? O que você indicaria a quem vai pela primeira vez?"
+              ></textarea
+              ><small class="field-hint"
+                >Fale sobre segurança, conservação e acessibilidade. Sua opinião ajuda.</small
+              >
+            </div>
+            <button type="submit" id="confirmar" disabled>
+              Confirmar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+            <p id="status-avaliacao" role="status" aria-live="polite" class="status"></p>
+          </form>
+        </section>
+        <section class="community-reviews">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow">QUEM JÁ PASSOU POR AQUI</p>
+              <h2>A voz da comunidade.</h2>
+            </div>
+            <span class="feature-icon"
+              ><i class="fa-solid fa-comments" aria-hidden="true"></i
+            ></span>
+          </div>
+          <p class="muted">Selecione um local para ver as experiências de quem esteve lá.</p>
+          <div class="avaliacoes" aria-live="polite">
+            <div class="empty-state">
+              <span class="spinner"></span>
+              <p>Carregando avaliações…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/reviews.js"></script>
+    <script src="../assets/js/aval.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+.contribute-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+}
+.contribution-guide {
+  position: sticky;
+  top: 112px;
+  min-width: 0;
+}
+.guide-photo {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1.15;
+  position: relative;
+  background: var(--ink);
+  margin-bottom: 18px;
+}
+.guide-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, #112e24b8);
+}
+.guide-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.guide-photo span {
+  position: absolute;
+  z-index: 1;
+  bottom: 22px;
+  left: 22px;
+  right: 22px;
+  color: white;
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.example-guide {
+  padding: 24px;
+}
+.example-guide h2 {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+.example-description {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.example-description summary {
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.example-description p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 14px;
+}
+.example-description dl {
+  font-size: 11px;
+  margin: 16px 0;
+}
+.example-description dt {
+  font-weight: 800;
+}
+.example-description dd {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+.example-description h3 {
+  font-size: 16px;
+  margin-top: 14px;
+}
+.coordinate-fields {
+  border: 1px solid var(--line);
+  background: #f8faf5;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 6px 0;
+}
+.coordinate-fields summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+}
+.coordinate-fields > p {
+  margin: 12px 0;
+}
+.coordinate-fields .field {
+  margin-bottom: 0;
+}
+@media (max-width: 1000px) {
+  .contribute-layout {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .contribute-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .contribution-guide {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .guide-photo {
+    margin: 0;
+    height: 100%;
+  }
+  .contribution-guide .guide-note {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+}
+@media (max-width: 550px) {
+  .contribution-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-photo {
+    height: 240px;
+  }
+  .coordinate-fields .field {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Explorar espaços · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/espaços.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-espaços">
+    <header></header>
+    <main id="conteudo">
+      <div class="page-heading">
+        <p class="eyebrow">EXPLORE A CIDADE</p>
+        <h1>Um lugar para cada movimento.</h1>
+        <p class="lead">
+          Parques, praças e espaços ao ar livre. Encontre o que combina com o seu ritmo.
+        </p>
+      </div>
+      <section class="explore-toolbar panel" aria-label="Filtros de espaços">
+        <div class="field search-field">
+          <label for="busca">Buscar por nome, tipo ou localização</label>
+          <div class="search-control">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+            ><input type="search" id="busca" placeholder="Onde você quer treinar?" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="tipo-filtro">Tipo de espaço</label
+          ><select id="tipo-filtro">
+            <option value="">Todos os tipos</option>
+          </select>
+        </div>
+        <label class="filtro-favoritos"
+          ><input id="somente-favoritos" type="checkbox" /><i
+            class="fa-solid fa-heart"
+            aria-hidden="true"
+          ></i>
+          Meus favoritos</label
+        ><button type="button" id="limpar-filtros" class="button button-quiet">
+          Limpar filtros
+        </button>
+      </section>
+      <div class="results-heading">
+        <p id="status-espacos" role="status" aria-live="polite" class="status" data-state="loading">
+          Carregando espaços…
+        </p>
+        <span class="location-text"
+          ><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Belo Horizonte e região</span
+        >
+      </div>
+      <div id="espacos-container" class="spaces-grid" aria-busy="true"></div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/espaços.js"></script>
+  </body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Criar conta · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/auth.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-cadastro-atleta">
+    <header></header>
+    <main id="conteudo">
+      <div class="signup-layout">
+        <aside class="signup-intro">
+          <div class="page-heading">
+            <p class="eyebrow">FAÇA PARTE</p>
+            <h1>Seu movimento começa aqui.</h1>
+            <p class="lead">
+              Crie sua conta para salvar espaços, compartilhar experiências e organizar seus
+              treinos.
+            </p>
+          </div>
+          <div class="intro-benefits">
+            <p>
+              <i class="fa-solid fa-heart" aria-hidden="true"></i> Seus lugares favoritos, sempre
+              por perto.
+            </p>
+            <p>
+              <i class="fa-solid fa-stopwatch" aria-hidden="true"></i> Treinos organizados no seu
+              ritmo.
+            </p>
+            <p>
+              <i class="fa-solid fa-users" aria-hidden="true"></i> Uma cidade mais ativa, em
+              comunidade.
+            </p>
+          </div>
+          <a class="acao" href="login.html"
+            >Já tem uma conta? Entrar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+          ></a>
+        </aside>
+        <section class="cadastro-box panel">
+          <form id="cadastroAtletaForm">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Sobre você</h2>
+                <p>Vamos conhecer o seu perfil de atleta.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="nome">Nome completo</label
+                ><input
+                  id="nome"
+                  type="text"
+                  name="nome"
+                  required
+                  autocomplete="name"
+                  placeholder="Como você se chama?"
+                />
+              </div>
+              <div class="field">
+                <label for="dataNascimento">Data de nascimento</label
+                ><input id="dataNascimento" type="date" name="dataNascimento" required />
+              </div>
+              <div class="field">
+                <label for="endereco">Endereço</label
+                ><input
+                  id="endereco"
+                  type="text"
+                  name="endereco"
+                  required
+                  autocomplete="street-address"
+                  placeholder="Rua, bairro e cidade"
+                />
+              </div>
+              <div class="field">
+                <label for="hobby">Hobby (opcional)</label
+                ><input
+                  id="hobby"
+                  type="text"
+                  name="hobby"
+                  placeholder="O que você gosta de fazer?"
+                />
+              </div>
+              <div class="field">
+                <label for="telefone">Telefone (opcional)</label
+                ><input
+                  id="telefone"
+                  name="telefone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="(31) 99999-9999"
+                  aria-describedby="hint-telefone"
+                /><small class="field-hint" id="hint-telefone"
+                  >Inclua o DDD. De 10 a 15 dígitos.</small
+                >
+              </div>
+              <div class="field">
+                <label for="esporte">Esporte que pratica</label
+                ><select id="esporte" name="esporte" required>
+                  <option value="" disabled selected>Selecione seu esporte</option>
+                  <option value="corrida">Corrida</option>
+                  <option value="ciclismo">Ciclismo</option>
+                  <option value="skateboarding">Skateboarding</option>
+                  <option value="calistenia">Calistenia</option>
+                  <option value="futebol">Futebol</option>
+                  <option value="natação">Natação</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+            </div>
+            <div class="upload-field">
+              <label for="fotoPerfil">Foto de perfil (opcional)</label
+              ><input
+                type="file"
+                id="fotoPerfil"
+                name="fotoPerfil"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+              /><small>PNG, JPG, WebP ou GIF. Até 2 MB.</small>
+              <div id="preview-container"><img id="preview" alt="Prévia da foto" hidden /></div>
+            </div>
+            <div class="section-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Seu acesso</h2>
+                <p>Seus dados ficam protegidos.</p>
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="email">E-mail</label
+                ><input
+                  id="email"
+                  type="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="voce@exemplo.com"
+                />
+              </div>
+              <div class="field">
+                <label for="login">Nome de usuário</label
+                ><input
+                  id="login"
+                  type="text"
+                  name="login"
+                  aria-describedby="hint-login"
+                  required
+                  minlength="3"
+                  maxlength="40"
+                  pattern="[\p{L}\p{N}_.\-]{3,40}"
+                  autocomplete="username"
+                /><small class="field-hint" id="hint-login"
+                  >De 3 a 40 caracteres: letras, números, ponto, hífen ou sublinhado.</small
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label for="senha">Crie uma senha</label>
+              <div class="password-field">
+                <input
+                  id="senha"
+                  type="password"
+                  name="senha"
+                  autocomplete="new-password"
+                  minlength="8"
+                  maxlength="200"
+                  aria-describedby="hint-senha"
+                  required
+                /><button
+                  type="button"
+                  class="icon-button password-toggle"
+                  data-toggle-password="senha"
+                  aria-label="Mostrar senha"
+                  aria-pressed="false"
+                >
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <small class="field-hint" id="hint-senha"
+                >Use pelo menos 8 caracteres. Espaços também são aceitos.</small
+              >
+            </div>
+            <div class="form-actions">
+              <p class="field-hint">Pronto para explorar novos caminhos?</p>
+              <button type="submit">
+                Cadastrar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="mensagemCadastro" role="status" aria-live="polite" class="status"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/cadastro-atleta.js"></script>
+  </body>
+</html>

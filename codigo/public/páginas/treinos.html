@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183c34" />
+    <title>Seus treinos · InfraSports</title>
+    <link rel="stylesheet" href="../assets/css/common.css" />
+    <link rel="stylesheet" href="../assets/css/treinos.css" />
+    <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+    <link rel="icon" href="../assets/images/Logo_InfraSports-sem fundo.png" />
+    <script src="../assets/js/layout.js"></script>
+    <script src="../assets/js/app.js"></script>
+  </head>
+  <body class="page-treinos">
+    <header></header>
+    <main id="conteudo">
+      <div class="page-heading">
+        <p class="eyebrow">NO SEU RITMO, EM QUALQUER MODALIDADE</p>
+        <h1>Cada treino é um novo caminho.</h1>
+        <p class="lead">
+          Skate, corrida, calistenia, ciclismo ou o que move você. Planeje seu treino e acompanhe
+          suas atividades em um só lugar.
+        </p>
+      </div>
+      <div class="training-layout">
+        <section class="panel">
+          <form class="form-box" id="form-treino">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Planeje seu treino</h2>
+                <p>Escolha a modalidade e defina seu próximo desafio.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="titulo-treino">Título do treino</label
+              ><input
+                id="titulo-treino"
+                name="titulo"
+                type="text"
+                required
+                placeholder="Ex.: Técnica no skate ou treino de força"
+              />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="modalidade-treino">Modalidade</label
+                ><select id="modalidade-treino" name="modalidade" required>
+                  <option value="">Selecione sua modalidade</option>
+                  <option value="geral">Treino livre</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="data-treino">Data e hora</label
+                ><input id="data-treino" name="data_hora" type="datetime-local" required />
+              </div>
+            </div>
+            <div id="campo-outra-modalidade" hidden>
+              <div class="field">
+                <label for="outra-modalidade">Qual modalidade?</label
+                ><input
+                  id="outra-modalidade"
+                  name="outra-modalidade"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Ex.: Tênis, yoga, dança ou escalada"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="tipo-treino">Objetivo ou tipo de treino</label
+              ><input
+                id="tipo-treino"
+                name="tipo_treino"
+                type="text"
+                required
+                list="tipos-treino"
+                placeholder="Ex.: Técnica, resistência, força ou mobilidade"
+              />
+            </div>
+            <datalist id="tipos-treino">
+              <option value="Técnica"></option>
+              <option value="Resistência"></option>
+              <option value="Força"></option>
+              <option value="Mobilidade"></option>
+              <option value="Equilíbrio"></option>
+              <option value="Condicionamento"></option>
+              <option value="Treino livre"></option>
+            </datalist>
+            <div class="section-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Monte sua atividade</h2>
+                <p>Use os campos que fizerem sentido para o seu treino.</p>
+              </div>
+            </div>
+            <div class="field-grid field-grid-three">
+              <div class="field">
+                <label for="duracao-treino">Duração estimada</label
+                ><input
+                  id="duracao-treino"
+                  name="duracao"
+                  type="text"
+                  required
+                  placeholder="Ex.: 45 minutos"
+                />
+              </div>
+              <div class="field">
+                <label for="series-treino">Séries (opcional)</label
+                ><input
+                  id="series-treino"
+                  name="series"
+                  type="number"
+                  min="1"
+                  step="1"
+                  placeholder="Ex.: 3"
+                />
+              </div>
+              <div class="field">
+                <label for="repeticoes-treino">Repetições ou tempo (opcional)</label
+                ><input
+                  id="repeticoes-treino"
+                  name="repeticoes"
+                  type="text"
+                  placeholder="Ex.: 12 por série ou 30 s"
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="exercicios-treino">Exercícios, percurso ou sequência (opcional)</label
+              ><textarea
+                id="exercicios-treino"
+                name="exercicios"
+                rows="4"
+                maxlength="3000"
+                placeholder="Ex.: Aquecimento, prática de manobras, flexões, circuito ou percurso da corrida."
+              ></textarea>
+            </div>
+            <div class="field">
+              <label for="intensidade-treino">Intensidade</label
+              ><input
+                id="intensidade-treino"
+                name="intensidade"
+                type="text"
+                required
+                list="intensidades-treino"
+                placeholder="Ex.: Leve, moderada ou intensa"
+              />
+            </div>
+            <datalist id="intensidades-treino">
+              <option value="Leve"></option>
+              <option value="Moderada"></option>
+              <option value="Intensa"></option>
+              <option value="Progressiva"></option>
+            </datalist>
+            <details id="metricas-adicionais" class="training-extra">
+              <summary>
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i> Distância, altimetria e
+                frequência cardíaca (opcionais)
+              </summary>
+              <p class="field-hint">
+                Para corrida, ciclismo, caminhadas ou outras atividades em que essas medidas forem
+                úteis.
+              </p>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="distancia-treino">Distância (km)</label
+                  ><input
+                    id="distancia-treino"
+                    name="distancia"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    placeholder="Ex.: 5"
+                  />
+                </div>
+                <div class="field">
+                  <label for="altimetria-treino">Altimetria (m)</label
+                  ><input
+                    id="altimetria-treino"
+                    name="altimetria"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="Ex.: 120"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="frequencia-treino">Frequência cardíaca alvo</label
+                ><input
+                  id="frequencia-treino"
+                  name="frequencia"
+                  type="text"
+                  placeholder="Ex.: 140 bpm"
+                />
+              </div>
+            </details>
+            <div class="field">
+              <label for="observacoes-treino">Observações (opcional)</label
+              ><textarea
+                id="observacoes-treino"
+                name="observacoes"
+                rows="3"
+                maxlength="3000"
+                placeholder="Local, equipamento, pausas ou algo importante para lembrar…"
+              ></textarea>
+            </div>
+            <div class="form-actions">
+              <span class="field-hint">Cada modalidade tem seu ritmo. Encontre o seu.</span
+              ><button type="submit">
+                Cadastrar Treino <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p id="msg-sucesso" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="meus-treinos">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow">SEU HISTÓRICO</p>
+              <h2>Meus treinos <span id="treinos-count" class="workout-count">0</span></h2>
+            </div>
+            <span class="feature-icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
+          </div>
+          <div class="field">
+            <label for="filtro-modalidade-treinos">Filtrar por modalidade</label
+            ><select id="filtro-modalidade-treinos">
+              <option value="">Todas as modalidades</option>
+            </select>
+          </div>
+          <div id="treinos-lista" class="workout-list" aria-live="polite">
+            <div class="empty-state">
+              <span class="spinner"></span>
+              <p>Carregando seus treinos…</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="rodape"></footer>
+    <script src="../assets/js/treinos.js"></script>
+  </body>
+</html>
