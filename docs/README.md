@@ -17,7 +17,7 @@ O InfraSports ajuda moradores e visitantes a descobrir infraestrutura para espor
 | RF05 | Recuperar senha por link temporário de uso único |
 | RF06 | Cadastrar espaço com informações, foto e coordenadas opcionais |
 | RF07 | Consultar detalhes e excluir espaço com autorização de proprietário ou administrador |
-| RF08 | Publicar uma avaliação por pessoa e local, com nota de 1 a 5 e comentário |
+| RF08 | Publicar uma avaliação por pessoa e local, com nota de 1 a 5 e comentário; excluir a própria avaliação com confirmação |
 | RF09 | Adicionar e remover favoritos da própria conta |
 | RF10 | Registrar e consultar treinos pessoais de qualquer modalidade, com filtro por modalidade |
 | RF11 | Acessar e editar o próprio perfil por qualquer página, com confirmação e validação |
@@ -50,7 +50,7 @@ O InfraSports ajuda moradores e visitantes a descobrir infraestrutura para espor
 
 ## Referências de manutenção
 
-[Instalação](../codigo/README.md) · [Arquitetura](arquitetura.md) · [API](api.md) · [Dados](dados.md) · [Guia de uso](guia-de-uso.md) · [Identidade visual](identidade-visual.md) · [Testes](testes.md) · [PDF consolidado](../output/pdf/infrasports-documentacao.pdf).
+[Instalação](../codigo/README.md) · [Arquitetura](arquitetura.md) · [API](api.md) · [Dados](dados.md) · [Guia de uso](guia-de-uso.md) · [Identidade visual](identidade-visual.md) · [Testes](testes.md) · [Gerar PDF](../codigo/README.md#gerar-a-documentação-em-pdf).
 
 ## Limites atuais
 

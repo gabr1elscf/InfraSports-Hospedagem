@@ -36,3 +36,7 @@ Complementares: `exercicios`, `observacoes`, `frequencia`, `repeticoes`, `distan
 ## Conservação
 
 Use backup antes de migrar. Não inclua contas reais, mensagens de recuperação ou conteúdo de `.local/` em exemplos públicos. Os testes criam arquivos temporários e não usam o banco principal como destino. O formato em arquivo não oferece transações distribuídas ou coordenação entre múltiplos processos.
+
+## Remoção de avaliação pelo autor
+
+O ID em `avaliacoes.usuarioId` define quem pode excluir o registro. A remoção individual não altera o espaço, favoritos, contas ou avaliações de outras pessoas. A média comunitária é calculada sobre os registros restantes. A unicidade por pessoa/local permite nova publicação após remover a anterior.

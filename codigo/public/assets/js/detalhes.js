@@ -83,7 +83,23 @@ Infra.ready.then(async () => {
       }
     });
     Infra.api(`avaliacoes?localTipo=espacos&localId=${encodeURIComponent(id)}`)
-      .then((reviews) => InfraReviews.render(document.getElementById('avaliacoes-espaco'), reviews))
+      .then((reviews) => {
+        const container = document.getElementById('avaliacoes-espaco');
+        const render = () => InfraReviews.render(container, reviews, [], {
+          onDelete: (review) => {
+            reviews = reviews.filter((item) => String(item.id) !== String(review.id));
+            render();
+            Infra.api(`espacos/${encodeURIComponent(id)}`)
+              .then((updated) => {
+                document.getElementById('avaliacao-espaco').textContent = updated.avaliacao == null
+                  ? 'Sem avaliações' : `${Number(updated.avaliacao).toFixed(1)} / 5`;
+              })
+              .catch(() => Infra.message(status,
+                'Avaliação excluída. Recarregue a página para atualizar a nota do local.', true));
+          },
+        });
+        render();
+      })
       .catch((error) =>
         Infra.message(document.getElementById('avaliacoes-espaco'), error.message, true),
       );

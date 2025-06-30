@@ -301,3 +301,34 @@ test('versão de perfil evita perda de alterações em edições concorrentes', 
     409,
   );
 });
+
+
+test('exclusão de avaliação exige autoria, persiste e permite avaliar novamente', async () => {
+  const space = (await request('/api/espacos', 'POST', {
+    nome: 'Local para avaliar', tipo: 'Praça', localizacao: 'Belo Horizonte',
+    horario_funcionamento: '24 horas', contato: 'teste@example.test',
+  })).body;
+  const payload = { localTipo: 'espacos', localId: space.id, estrelas: 5, comentario: 'Minha avaliação' };
+  const mine = (await request('/api/avaliacoes', 'POST', payload)).body;
+  const theirs = (await request('/api/avaliacoes', 'POST', { ...payload, estrelas: 1 }, otherCookie)).body;
+  const endpoint = `/api/avaliacoes/${mine.id}`;
+  assert.equal((await request(endpoint, 'DELETE', undefined, null)).status, 401);
+  assert.equal((await request(endpoint, 'DELETE', { usuarioId: owner.id }, otherCookie)).status, 403);
+  assert.equal((await request('/api/avaliacoes/inexistente', 'DELETE')).status, 404);
+  assert.equal((await request(`/api/espacos/${space.id}`)).body.avaliacao, 3);
+  assert.equal((await request(endpoint, 'DELETE')).status, 204);
+  const persisted = JSON.parse(fs.readFileSync(dbFile));
+  assert.equal(persisted.avaliacoes.some((review) => review.id === mine.id), false);
+  assert.equal(persisted.avaliacoes.some((review) => review.id === theirs.id), true);
+  const remaining = (await request(`/api/espacos/${space.id}`)).body;
+  assert.equal(remaining.avaliacao, 1);
+  assert.equal(remaining.totalAvaliacoes, 1);
+  assert.equal((await request(endpoint, 'DELETE')).status, 404);
+  const replacement = await request('/api/avaliacoes', 'POST', payload);
+  assert.equal(replacement.status, 201);
+  assert.equal((await request(`/api/avaliacoes/${replacement.body.id}`, 'DELETE')).status, 204);
+  assert.equal((await request(`/api/avaliacoes/${theirs.id}`, 'DELETE', undefined, otherCookie)).status, 204);
+  const empty = (await request(`/api/espacos/${space.id}`)).body;
+  assert.equal(empty.totalAvaliacoes, 0);
+  assert.equal(empty.avaliacao, null);
+});

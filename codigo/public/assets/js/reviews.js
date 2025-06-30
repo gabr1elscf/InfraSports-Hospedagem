@@ -1,6 +1,6 @@
 /* Componente usado na página de avaliações e nos detalhes de cada espaço. */
 window.InfraReviews = {
-  render(container, reviews, locals = []) {
+  render(container, reviews, locals = [], { onDelete } = {}) {
     container.classList.add('reviews-list');
     container.replaceChildren();
     if (!reviews.length) {
@@ -42,6 +42,54 @@ window.InfraReviews = {
       );
       stars.setAttribute('aria-label', `${review.estrelas} de 5 estrelas`);
       card.append(stars, Infra.element('p', review.comentario));
+      if (
+        onDelete &&
+        Infra.usuario &&
+        review.usuarioId != null &&
+        String(review.usuarioId) === String(Infra.usuario.id)
+      ) {
+        const actions = Infra.element('div', null, 'review-actions');
+        const remove = Infra.element(
+          'button', 'Excluir minha avaliação', 'button button-small button-danger',
+        );
+        remove.type = 'button';
+        const feedback = Infra.element('p', null, 'status status-compact');
+        feedback.setAttribute('role', 'alert');
+        feedback.hidden = true;
+        remove.addEventListener('click', async () => {
+          if (remove.disabled) return;
+          remove.disabled = true;
+          const accepted = await Infra.confirm({
+            title: 'Excluir sua avaliação?',
+            description: 'Sua nota e seu comentário serão removidos. Depois, você poderá avaliar este local novamente.',
+            confirmLabel: 'Excluir avaliação',
+            returnFocus: remove,
+          });
+          if (!accepted) {
+            remove.disabled = false;
+            return;
+          }
+          remove.setAttribute('aria-busy', 'true');
+          feedback.hidden = true;
+          try {
+            await Infra.api(`avaliacoes/${encodeURIComponent(review.id)}`, { method: 'DELETE' });
+            onDelete(review);
+            if (!remove.isConnected) {
+              container.tabIndex = -1;
+              container.focus({ preventScroll: true });
+            }
+            Infra.toast('Avaliação excluída com sucesso!');
+          } catch (error) {
+            feedback.hidden = false;
+            Infra.message(feedback, error.message, true);
+          } finally {
+            remove.disabled = false;
+            remove.removeAttribute('aria-busy');
+          }
+        });
+        actions.append(remove);
+        card.append(actions, feedback);
+      }
       container.append(card);
     }
   },

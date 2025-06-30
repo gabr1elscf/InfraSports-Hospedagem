@@ -1021,6 +1021,11 @@ input[type='file']::file-selector-button {
   font-size: 17px;
   margin-bottom: 16px;
 }
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
 .review-author {
   display: flex;
   align-items: center;

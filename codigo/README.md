@@ -30,6 +30,10 @@ O arquivo `.env` é opcional; copie `.env.example` para começar. Não versione 
 
 Sem SMTP, em desenvolvimento, a recuperação grava mensagens em `.local/outbox/`, incluindo o link de redefinição. Essa pasta contém dados sensíveis e não é pública. Em produção, a recuperação exige SMTP e APP_URL configurados; caso contrário retorna indisponibilidade. Use HTTPS no ambiente publicado e verifique a configuração do proxy antes de disponibilizar o serviço.
 
+## Alterações no servidor durante o desenvolvimento
+
+Depois de alterar arquivos em `src/` ou `index.js`, encerre o processo com **Ctrl + C** e execute `npm start` novamente. O comando atual não recarrega o backend automaticamente. Um processo antigo pode retornar 404 para rotas recém-adicionadas, como a exclusão de avaliações. O reinício encerra as sessões em memória; entre novamente na conta.
+
 ## Persistência e operação
 
 `db/conteudo.json` contém dados e contas reais da instalação. Faça uma cópia antes de atualizar. Para um backup consistente, pare o processo, copie o JSON e reinicie. Não substitua esse arquivo por fixtures de testes. `DB_FILE` permite executar outra base isolada.
@@ -59,7 +63,7 @@ python -m pip install -r scripts/requirements-docs.txt
 npm run docs:pdf
 ```
 
-A saída é [output/pdf/infrasports-documentacao.pdf](../output/pdf/infrasports-documentacao.pdf). O gerador utiliza os Markdown atuais como fonte, evitando uma segunda descrição independente.
+A saída é `output/pdf/infrasports-documentacao.pdf` (arquivo gerado localmente). O gerador utiliza os Markdown atuais como fonte, evitando uma segunda descrição independente.
 
 ## Estrutura
 

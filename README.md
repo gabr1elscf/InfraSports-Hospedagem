@@ -30,7 +30,7 @@ Abra http://localhost:3000. O mesmo servidor entrega as páginas e a API; abrir 
 - [Arquitetura](docs/arquitetura.md), [API](docs/api.md) e [dados](docs/dados.md)
 - [Guia de uso](docs/guia-de-uso.md) e [identidade visual](docs/identidade-visual.md)
 - [Testes e limites da validação](docs/testes.md)
-- [Documentação consolidada em PDF](output/pdf/infrasports-documentacao.pdf)
+- [Como gerar a documentação em PDF](codigo/README.md#gerar-a-documentação-em-pdf)
 - [Materiais históricos](docs/historico/README.md) e [modelos acadêmicos](templates/README.md)
 
 ## Equipe e licença

@@ -37,3 +37,9 @@ Distância, altimetria e frequência cardíaca são opcionais. Não é preciso i
 ## Navegação e mensagens
 
 O menu móvel abre pelo botão de menu e fecha por Escape ou ao selecionar uma página. Campos de senha possuem controle de visibilidade. Erros de formulário são apresentados junto à operação; aguarde o fim do salvamento antes de repetir. Se a sessão expirar, entre novamente para continuar as ações privadas.
+
+## Excluir uma avaliação sua
+
+Entre na conta que publicou a avaliação. Na página Avaliar ou nos detalhes do espaço, localize sua nota e comentário e clique em **Excluir minha avaliação**. Confirme em **Excluir avaliação** ou use **Cancelar** para manter a publicação. A opção aparece apenas nas suas avaliações, e o servidor também verifica a autoria.
+
+Após confirmar, a avaliação sai da lista e uma mensagem confirma a exclusão. Nos detalhes, a nota do espaço é atualizada. Se ocorrer uma falha de rede ou permissão, a interface informa o erro e mantém a avaliação exibida para nova tentativa. Você pode avaliar novamente o local após a exclusão.

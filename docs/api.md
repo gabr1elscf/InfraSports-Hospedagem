@@ -26,6 +26,7 @@ Base relativa `/api`, na mesma origem das páginas. Requisições com corpo usam
 | DELETE | `/espacos/:id` | Sim | Excluir se proprietário ou administrador |
 | GET | `/avaliacoes` | Não | Avaliações; filtros `localTipo` e `localId` |
 | POST | `/avaliacoes` | Sim | Avaliação única por pessoa/local |
+| DELETE | `/avaliacoes/:id` | Sim | Excluir somente a própria avaliação |
 | GET | `/favoritos` | Sim | Favoritos da sessão |
 | POST | `/favoritos/:id` | Sim | Favoritar espaço, idempotente |
 | DELETE | `/favoritos/:id` | Sim | Remover favorito próprio |
@@ -84,3 +85,9 @@ Retorna 201 com ID e autor definidos pelo servidor. Distância, altimetria e fre
 ## Erros e limites
 
 400 validação; 401 sessão necessária ou login incorreto; 403 permissão ou senha atual insuficientes; 404 recurso ausente; 409 duplicidade ou concorrência; 413 corpo grande; 415 tipo de conteúdo; 429 tentativas; 503 indisponibilidade. Corpo JSON: até 3 MB; imagem na interface: até 2 MB. Endpoints sensíveis limitam a 30 tentativas por IP/caminho a cada 15 minutos.
+
+## Excluir a própria avaliação
+
+`DELETE /api/avaliacoes/:id` exige sessão e confere `usuarioId` no registro, comparando-o ao ID da conta autenticada. O corpo da requisição não define autoria. Respostas: 204 ao excluir, 401 sem sessão, 403 para avaliação de outra pessoa e 404 para ID ausente ou já excluído. Não há exceção administrativa nessa operação.
+
+A remoção é persistida no banco. A média comunitária e a contagem passam a considerar apenas as avaliações restantes; sem avaliações, mantém-se a regra existente de nota original do espaço, quando houver. Após excluir, a conta pode publicar uma nova avaliação para o mesmo local.

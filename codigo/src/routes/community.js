@@ -36,6 +36,14 @@ module.exports = function registerCommunity(app, context) {
     db.get('avaliacoes').push(review).write();
     res.status(201).json(review);
   });
+  app.delete('/api/avaliacoes/:id', auth, (req, res, next) => {
+    const review = find('avaliacoes', req.params.id);
+    if (!review) return next(fail(404, 'Avaliação não encontrada.'));
+    if (String(review.usuarioId) !== String(req.user.id))
+      return next(fail(403, 'Você só pode excluir suas próprias avaliações.'));
+    db.get('avaliacoes').remove({ id: review.id }).write();
+    res.status(204).end();
+  });
   app.get('/api/favoritos', auth, (req, res) =>
     res.json(db.get('favoritos').filter({ usuarioId: req.user.id }).value()),
   );

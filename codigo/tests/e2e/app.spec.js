@@ -275,6 +275,7 @@ test('cadastro, login com retorno, local, avaliação, favoritos, treino e exclu
   await expect(page).toHaveURL(/espa%C3%A7os\.html$/);
   await page.locator('#busca').fill(spaceName);
   await expect(page.locator('.espaco')).toHaveCount(0);
+  await expect(page.locator('header .sair')).toBeAttached();
   await menu(page);
   await page.getByRole('button', { name: 'Sair', exact: true }).click();
   await expect(page).toHaveURL(/home-page\.html$/);
@@ -548,4 +549,68 @@ test('endereços antigos redirecionam e Treinos usa um ícone de sessão geral',
   await expect(page.locator('header a[href$="treinos.html"] i')).toHaveClass(/fa-stopwatch/);
   await page.goto('/páginas/Cadas_Local.html');
   await expect(page).toHaveURL(/cadastro-local\.html$/);
+});
+
+
+test('excluir a própria avaliação nos detalhes e na página de avaliações', async ({ page }, info) => {
+  test.setTimeout(90000);
+  const user = await signIn(page, info);
+  const spaceResponse = await page.request.post('/api/espacos', { data: {
+    nome: `Local de avaliações ${info.project.name}`, tipo: 'Praça', localizacao: 'Belo Horizonte',
+    horario_funcionamento: '24 horas', contato: user.email,
+  } });
+  expect(spaceResponse.status()).toBe(201);
+  const space = await spaceResponse.json();
+  const payload = { localTipo: 'espacos', localId: space.id, estrelas: 5, comentario: 'Comentário da minha conta' };
+  const mine = await (await page.request.post('/api/avaliacoes', { data: payload })).json();
+  await page.request.post('/api/logout', { data: {} });
+  await signIn(page, info);
+  const theirs = await (await page.request.post('/api/avaliacoes', { data: {
+    ...payload, estrelas: 1, comentario: 'Comentário de outra conta',
+  } })).json();
+  const details = `/páginas/detalhes_espacos.html?id=${space.id}`;
+  await page.goto(details);
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(2);
+  await expect(page.locator('.avaliacao').filter({ hasText: payload.comentario }).getByRole('button')).toHaveCount(0);
+  await page.request.post('/api/logout', { data: {} });
+  await page.reload();
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'Excluir minha avaliação', exact: true })).toHaveCount(0);
+  await page.request.post('/api/login', { data: { login: user.login, senha: user.senha } });
+  await page.reload();
+  const remove = page.getByRole('button', { name: 'Excluir minha avaliação', exact: true });
+  await expect(remove).toHaveCount(1);
+  await remove.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancelar', exact: true }).click();
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(2);
+  await expect(remove).toBeEnabled();
+  await page.route(`**/api/avaliacoes/${mine.id}`, route => route.fulfill({
+    status: 503, contentType: 'application/json', body: JSON.stringify({ erro: 'Falha temporária de teste' }),
+  }));
+  await remove.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Excluir avaliação', exact: true }).click();
+  await expect(page.locator('#avaliacoes-espaco [role=alert]')).toContainText('Falha temporária');
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(2);
+  await page.unroute(`**/api/avaliacoes/${mine.id}`);
+  await remove.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Excluir avaliação', exact: true }).click();
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(1);
+  await expect(page.locator('#avaliacao-espaco')).toHaveText('1.0 / 5');
+  await page.reload();
+  await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(1);
+  await page.goto(`/páginas/aval.html?localTipo=espacos&localId=${space.id}`);
+  await expect(page.locator('#local-avaliacao option:checked')).toHaveText(space.nome);
+  await page.locator('#comentario').fill('Nova avaliação após excluir');
+  await page.getByRole('radio', { name: '4 estrelas', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirmar', exact: true }).click();
+  await expect(page.locator('#status-avaliacao')).toContainText('publicada com sucesso');
+  await expect(page.locator('.avaliacoes .avaliacao')).toHaveCount(2);
+  await remove.click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Excluir avaliação', exact: true }).click();
+  await expect(page.locator('#status-avaliacao')).toContainText('excluída com sucesso');
+  await expect(page.locator('.avaliacoes .avaliacao')).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('.avaliacoes .avaliacao')).toHaveCount(1);
+  const stored = await (await page.request.get(`/api/avaliacoes?localTipo=espacos&localId=${space.id}`)).json();
+  expect(stored.map(review => review.id)).toEqual([theirs.id]);
 });

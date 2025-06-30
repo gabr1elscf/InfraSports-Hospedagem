@@ -12,9 +12,9 @@ npm run docs:check
 
 ## Cobertura
 
-A suíte atual contém 16 testes de API e 11 cenários de interface executados em quatro configurações de navegador, totalizando 44 execuções de interface. Na revisão de 15/12/2026, os 60 testes passaram. A conferência adicional do mapa real registrou 23 folhas com resposta HTTP 200; isso registra aquela execução, sem garantir disponibilidade futura do serviço externo.
+A suíte atual contém 17 testes de API e 12 cenários de interface executados em quatro configurações de navegador, totalizando 48 execuções de interface. Como registro histórico, na revisão de 15/12/2026 passaram os 60 testes existentes naquela data. A conferência adicional do mapa real registrou 23 folhas com resposta HTTP 200; isso registra aquela execução, sem garantir disponibilidade futura do serviço externo.
 
-`npm run check` verifica sintaxe JavaScript, JSON, referências locais HTML/CSS, IDs e scripts duplicados. `npm test` executa 16 testes de integração em `api.test.js` e `profile.test.js`: autenticação, validações, autorização, persistência, relações, recuperação, privacidade, senha atual e concorrência do perfil.
+`npm run check` verifica sintaxe JavaScript, JSON, referências locais HTML/CSS, IDs e scripts duplicados. `npm test` executa 17 testes de integração em `api.test.js` e `profile.test.js`: autenticação, validações, autorização, persistência, relações, recuperação, privacidade, senha atual e concorrência do perfil.
 
 O Playwright executa os fluxos em Chromium, Firefox, WebKit e emulação móvel iPhone 13 com Chromium. Os cenários incluem as 11 páginas e imagens, navegação, formulários, cadastro e exclusão de espaços, avaliações, favoritos, treinos gerais, recuperação, perfil completo e erros, menu móvel, diálogo com teclado, endereços antigos e cronômetro no menu.
 
@@ -31,3 +31,7 @@ Relatórios e capturas ficam em `test-results/` e `playwright-report/`, ignorado
 ## Limites da evidência
 
 Testes automatizados não garantem ausência de todos os erros, disponibilidade de serviços externos ou compatibilidade com cada aparelho físico. A auditoria de acessibilidade não substitui teste manual com leitor de tela. O PDF documenta o comportamento implementado; o resultado de uma execução específica deve ser consultado no terminal ou relatório correspondente.
+
+## Cobertura da exclusão de avaliações
+
+A integração verifica sessão obrigatória, proibição de excluir avaliação alheia mesmo enviando ID de outro usuário no corpo, persistência, ID inexistente, exclusão repetida, recálculo de média, preservação de outras avaliações e nova publicação após excluir. O cenário de interface cobre detalhes e página Avaliar, cancelamento, falha de rede com nova tentativa, ocultação para visitantes e outras contas, confirmação e persistência após recarregar. Todos usam bases temporárias.

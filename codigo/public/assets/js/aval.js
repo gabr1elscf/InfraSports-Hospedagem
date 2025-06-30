@@ -63,6 +63,13 @@ Infra.ready.then(async () => {
       container,
       local ? reviews.filter((r) => r.localTipo === local.tipo && r.localId === local.id) : reviews,
       locals,
+      {
+        onDelete: (review) => {
+          reviews = reviews.filter((item) => String(item.id) !== String(review.id));
+          render();
+          Infra.message(status, 'Avaliação excluída com sucesso!');
+        },
+      },
     );
   }
   select.addEventListener('change', () => {
