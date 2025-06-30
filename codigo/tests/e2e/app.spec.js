@@ -18,7 +18,8 @@ const errors = new WeakMap();
 function athlete(testInfo) {
   const key = `${testInfo.project.name}.${Date.now()}.${Math.floor(Math.random() * 100000)}`;
   return {
-    nome: 'Atleta Integração',
+    nome: 'Atleta',
+    sobrenome: 'Integração',
     login: key,
     senha: 'Senha com espaço 123',
     email: `${key}@example.test`,
@@ -135,7 +136,7 @@ test('cadastro, login com retorno, local, avaliação, favoritos, treino e exclu
   await page.goto('/páginas/cadastro-local.html');
   await expect(page).toHaveURL(/login\.html$/);
   await page.getByRole('link', { name: 'Cadastrar-se' }).click();
-  for (const field of ['nome', 'dataNascimento', 'endereco', 'email', 'login', 'senha'])
+  for (const field of ['nome', 'sobrenome', 'dataNascimento', 'endereco', 'email', 'login', 'senha'])
     await page.locator(`#${field}`).fill(user[field]);
   await page.locator('#esporte').selectOption(user.esporte);
   await page.locator('#fotoPerfil').setInputFiles(image);
@@ -171,7 +172,16 @@ test('cadastro, login com retorno, local, avaliação, favoritos, treino e exclu
   })) {
     await page.locator(`#${id}`).fill(value);
   }
+  const customType = 'Espaço funcional personalizado';
+  await page.locator('#tipo').selectOption('Outro');
+  await expect(page.locator('#tipo-personalizado')).toBeVisible();
+  await page.locator('#tipo-personalizado').fill('   ');
+  expect(await page.locator('#form-local').evaluate((form) => form.checkValidity())).toBe(false);
   await page.locator('#tipo').selectOption('Quadra');
+  await expect(page.locator('#tipo-personalizado')).toBeDisabled();
+  await expect(page.locator('#campo-tipo-personalizado')).toBeHidden();
+  await page.locator('#tipo').selectOption('Outro');
+  await page.locator('#tipo-personalizado').fill(`  ${customType}  `);
   await page.locator('#imagem').setInputFiles(image);
   let creations = 0;
   page.on('request', (request) => {
@@ -180,8 +190,13 @@ test('cadastro, login com retorno, local, avaliação, favoritos, treino e exclu
   await page.getByRole('button', { name: 'Cadastrar Local', exact: true }).click();
   await expect(page.locator('#mensagem')).toContainText('Local cadastrado com sucesso!');
   expect(creations).toBe(1);
+  await expect(page.locator('#campo-tipo-personalizado')).toBeHidden();
+  await expect(page.locator('#tipo-personalizado')).toHaveValue('');
+  const saved = await (await page.request.get('/api/espacos')).json();
+  expect(saved.find((space) => space.nome === spaceName).tipo).toBe(customType);
   await page.getByRole('link', { name: 'Ver o local cadastrado' }).click();
   await expect(page.locator('#nome-espaco')).toHaveText(spaceName);
+  await expect(page.locator('#tipo-espaco')).toHaveText(customType);
   await expect(page.locator('#descricao-espaco')).toContainText('<b>Texto literal</b>');
   await expect(page.locator('#infraestrutura-espaco li')).toHaveCount(2);
   const detailURL = page.url();
@@ -212,7 +227,11 @@ test('cadastro, login com retorno, local, avaliação, favoritos, treino e exclu
   await expect(page.locator('#avaliacao-espaco')).toHaveText('5.0 / 5');
   await expect(page.locator('#avaliacoes-espaco .avaliacao')).toHaveCount(1);
   await page.getByRole('link', { name: 'Voltar aos espaços' }).click();
+  await expect(page.locator('#espacos-container')).toHaveAttribute('aria-busy', 'false');
   await page.locator('#busca').fill(spaceName);
+  await expect(page.locator('.espaco')).toHaveCount(1);
+  await expect(page.locator('.espaco .category-badge')).toHaveText(customType);
+  await page.locator('#tipo-filtro').selectOption(customType);
   await expect(page.locator('.espaco')).toHaveCount(1);
   await page.getByRole('button', { name: '☆ Favoritar', exact: true }).click();
   await expect(
@@ -407,6 +426,7 @@ test('perfil abre pelo menu em qualquer página, preenche dados e salva alteraç
   await page.locator('header [data-account-link]').click();
   await expect(page).toHaveURL(/perfil\.html$/);
   await expect(page.locator('#nome')).toHaveValue(user.nome);
+  await expect(page.locator('#sobrenome')).toHaveValue(user.sobrenome);
   await expect(page.locator('#email')).toHaveValue(user.email);
   await expect(page.locator('#endereco')).toHaveValue(user.endereco);
   await expect(page.locator('#dataNascimento')).toHaveValue(user.dataNascimento);
@@ -416,6 +436,7 @@ test('perfil abre pelo menu em qualquer página, preenche dados e salva alteraç
   const saveBox = await page.locator('.profile-savebar').boundingBox();
   expect(saveBox.y).toBeGreaterThanOrEqual(securityBox.y + securityBox.height);
   await page.locator('#nome').fill('Meu nome atualizado');
+  await page.locator('#sobrenome').fill('Sobrenome atualizado');
   await page.locator('#telefone').fill('(31) 99999-1234');
   await page.locator('#cep').fill('30100-000');
   await page.locator('#hobby').fill('Esportes ao ar livre');
@@ -424,10 +445,11 @@ test('perfil abre pelo menu em qualquer página, preenche dados e salva alteraç
   await page.locator('#receiveVideos').check();
   await page.getByRole('button', { name: 'Salvar alterações', exact: true }).click();
   await expect(page.locator('#mensagemPerfil')).toContainText('atualizado com sucesso');
-  await expect(page.locator('#nome-resumo')).toHaveText('Meu nome atualizado');
-  await expect(page.locator('header [data-account-link]')).toContainText('Meu nome atualizado');
+  await expect(page.locator('#nome-resumo')).toHaveText('Meu nome atualizado Sobrenome atualizado');
+  await expect(page.locator('header [data-account-link] span')).toHaveText('Meu');
   await page.reload();
   await expect(page.locator('#telefone')).toHaveValue('(31) 99999-1234');
+  await expect(page.locator('#sobrenome')).toHaveValue('Sobrenome atualizado');
   await expect(page.locator('#esporte')).toHaveValue('calistenia');
   await expect(page.locator('#receiveVideos')).toBeChecked();
   await page.locator('#nome').fill('Alteração descartada');

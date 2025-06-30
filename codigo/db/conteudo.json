@@ -1,251 +1,5 @@
 {
-  "ciclovias": [
-    {
-      "nome": "Ciclovia Av. Antônio Carlos",
-      "coordenadas": [
-        [
-          -19.93,
-          -43.938
-        ],
-        [
-          -19.9315,
-          -43.937
-        ],
-        [
-          -19.933,
-          -43.936
-        ],
-        [
-          -19.935,
-          -43.9345
-        ]
-      ],
-      "id": "c0c5"
-    },
-    {
-      "nome": "Ciclovia Av. Amazonas",
-      "coordenadas": [
-        [
-          -19.92,
-          -43.94
-        ],
-        [
-          -19.918,
-          -43.942
-        ],
-        [
-          -19.916,
-          -43.944
-        ],
-        [
-          -19.914,
-          -43.946
-        ]
-      ],
-      "id": "c0c6"
-    },
-    {
-      "nome": "Ciclovia Parque Municipal",
-      "coordenadas": [
-        [
-          -19.9245,
-          -43.936
-        ],
-        [
-          -19.925,
-          -43.9355
-        ],
-        [
-          -19.9255,
-          -43.935
-        ],
-        [
-          -19.926,
-          -43.9345
-        ]
-      ],
-      "id": "84e5"
-    },
-    {
-      "nome": "Ciclovia da Lagoa da Pampulha",
-      "coordenadas": [
-        [
-          -19.85,
-          -43.98
-        ],
-        [
-          -19.852,
-          -43.978
-        ],
-        [
-          -19.854,
-          -43.976
-        ],
-        [
-          -19.856,
-          -43.974
-        ]
-      ],
-      "id": "2609"
-    },
-    {
-      "nome": "Ciclovia Av. do Contorno",
-      "coordenadas": [
-        [
-          -19.934,
-          -43.93
-        ],
-        [
-          -19.9335,
-          -43.932
-        ],
-        [
-          -19.933,
-          -43.934
-        ],
-        [
-          -19.9325,
-          -43.936
-        ]
-      ],
-      "id": "b180"
-    },
-    {
-      "nome": "Ciclovia Av. Cristiano Machado",
-      "coordenadas": [
-        [
-          -19.905,
-          -43.955
-        ],
-        [
-          -19.908,
-          -43.953
-        ],
-        [
-          -19.911,
-          -43.951
-        ],
-        [
-          -19.914,
-          -43.949
-        ]
-      ],
-      "id": "5309"
-    },
-    {
-      "nome": "Ciclovia Av. Pedro II",
-      "coordenadas": [
-        [
-          -19.91,
-          -43.93
-        ],
-        [
-          -19.912,
-          -43.928
-        ],
-        [
-          -19.914,
-          -43.926
-        ],
-        [
-          -19.916,
-          -43.924
-        ]
-      ],
-      "id": "781e"
-    }
-  ],
-  "estacoesBikeBH": [
-    {
-      "nome": "Estação Praça Sete",
-      "coordenadas": [
-        -19.92,
-        -43.938
-      ],
-      "id": "d2cc"
-    },
-    {
-      "nome": "Estação Savassi",
-      "coordenadas": [
-        -19.939,
-        -43.938
-      ],
-      "id": "b97e"
-    },
-    {
-      "nome": "Estação Praça da Liberdade",
-      "coordenadas": [
-        -19.931,
-        -43.935
-      ],
-      "id": "431c"
-    },
-    {
-      "nome": "Estação Mercado Central",
-      "coordenadas": [
-        -19.919,
-        -43.943
-      ],
-      "id": "dfff"
-    },
-    {
-      "nome": "Estação Santa Tereza",
-      "coordenadas": [
-        -19.914,
-        -43.946
-      ],
-      "id": "6189"
-    },
-    {
-      "nome": "Estação Praça da Estação",
-      "coordenadas": [
-        -19.919,
-        -43.937
-      ],
-      "id": "37a5"
-    },
-    {
-      "nome": "Estação Pampulha",
-      "coordenadas": [
-        -19.855,
-        -43.977
-      ],
-      "id": "229a"
-    },
-    {
-      "nome": "Estação Minascentro",
-      "coordenadas": [
-        -19.935,
-        -43.934
-      ],
-      "id": "5251"
-    },
-    {
-      "nome": "Estação BH Shopping",
-      "coordenadas": [
-        -19.93,
-        -43.938
-      ],
-      "id": "4c28"
-    },
-    {
-      "nome": "Estação Praça do Papa",
-      "coordenadas": [
-        -19.95,
-        -43.93
-      ],
-      "id": "6362"
-    }
-  ],
   "pontosInteresse": [
-    {
-      "nome": "Parque Municipal",
-      "coordenadas": [
-        -19.925,
-        -43.935
-      ],
-      "id": "9d0d"
-    },
     {
       "nome": "Praça da Liberdade",
       "coordenadas": [
@@ -263,28 +17,8 @@
       "id": "3637"
     }
   ],
-  "avaliacoes": [
-    {
-      "id": "d3f1",
-      "nome": "João Pedro",
-      "comentario": "teste",
-      "estrelas": 4
-    }
-  ],
-  "treinos": [
-    {
-      "id": "41bc",
-      "titulo": " Treino de resistência",
-      "data_hora": "2025-06-08T17:39",
-      "tipo_treino": "Subida",
-      "distancia": "20",
-      "duracao": "60 minutos",
-      "altimetria": "250",
-      "frequencia": "",
-      "intensidade": "Moderada",
-      "observacoes": "Teste\n"
-    }
-  ],
+  "avaliacoes": [],
+  "treinos": [],
   "espacos": [
     {
       "id": "1",
@@ -454,103 +188,26 @@
   ],
   "users": [
     {
-      "id": "1",
-      "username": "usuario1",
-      "cep": "12345-678",
-      "favoriteSport": "skate",
-      "receiveVideos": true,
-      "login": "usuario1",
-      "passwordHash": "scrypt:9d6b26e68d771c1cb239289eb5902b3b:09d01044d73d6c65da265957c57a3e98b20d9bb54c0dcd21ca85aac922fbc4985949fc55e4aba962569ff688d692e9b020a461ded241182d9d572c5d08b84fd3"
-    },
-    {
-      "id": "2",
-      "username": "usuario2",
-      "cep": "98765-432",
-      "favoriteSport": "ciclismo",
-      "receiveVideos": false,
-      "login": "usuario2",
-      "passwordHash": "scrypt:1d6de5127805d98252155fe6509e8772:199cd809742f3b686a7bc1a8fe44ab3a445abb2d9c928c53443a8d1a9c82a130ccaabe40dd6e0ce60ff3f0651a149ec6ef84c51bf1e7faedeb10c9860fcd986a"
-    },
-    {
-      "id": "dbc4",
-      "nome": "Joao Pedro",
-      "dataNascimento": "2025-06-03",
-      "endereco": "Rua teste",
-      "hobby": "jogar",
-      "esporte": "futebol",
-      "email": "joao@gmail.com",
-      "usuario": "Joao",
-      "login": "Joao",
-      "passwordHash": "scrypt:d3b0c9105df10e9410aea0f98a02f7e6:c7e04014632baaaebb67cb43e993ac58684fde5a6b0556313af1ddbf739dd2c1d73f7a581ddb4b19bafdb1d48167c206e8d17ba927ffe6b9a7162ea3165ea9a4"
-    },
-    {
-      "nome": "gabriel",
-      "dataNascimento": "2026-12-08",
-      "endereco": "eldorado",
+      "nome": "Gabriel",
+      "dataNascimento": "1995-07-11",
+      "endereco": "Rua Ametista",
       "hobby": "FutVolei",
       "esporte": "futebol",
       "email": "gabriel.carvalho@gmail.com",
       "login": "gabriellc",
-      "fotoPerfil": "data:image/png;base64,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",
+      "fotoPerfil": "data:image/jpeg;base64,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",
       "passwordHash": "scrypt:753db3fe50d49137dc22d803e9763fca:7e1cd73949460017c1329e64e915812a4621b9b9fdeed363e97a55b3bbdfcc78418f56879b9f57a3f8a0de993d0bd31473becb70eb8107f02f5526b235e53808",
       "id": "0e9448ae-a3ab-49c7-86bf-ca2c5cb179ff",
       "telefone": "",
-      "cep": "",
+      "cep": "30110-063",
       "receiveVideos": false,
-      "profileVersion": 2
+      "profileVersion": 4,
+      "sobrenome": "Batista"
     }
   ],
-  "quadrasBH": [
-    {
-      "nome": "Quadra Poliesportiva da Praça do Papa",
-      "coordenadas": [
-        -19.9515,
-        -43.9312
-      ],
-      "id": "quadrasBH-1"
-    },
-    {
-      "nome": "Quadra Poliesportiva do Bairro Sion",
-      "coordenadas": [
-        -19.9358,
-        -43.937
-      ],
-      "id": "quadrasBH-2"
-    },
-    {
-      "nome": "Quadra Poliesportiva da Vila Paris",
-      "coordenadas": [
-        -19.9174,
-        -43.945
-      ],
-      "id": "quadrasBH-3"
-    }
-  ],
-  "pistasSkateBH": [
-    {
-      "nome": "Pista de Skate da Praça da Estação",
-      "coordenadas": [
-        -19.9205,
-        -43.9375
-      ],
-      "id": "pistasSkateBH-1"
-    },
-    {
-      "nome": "Pista de Skate do Parque Ecológico da Pampulha",
-      "coordenadas": [
-        -19.8518,
-        -43.971
-      ],
-      "id": "pistasSkateBH-2"
-    },
-    {
-      "nome": "Pista de Skate da Praça Raul Soares",
-      "coordenadas": [
-        -19.9292,
-        -43.935
-      ],
-      "id": "pistasSkateBH-3"
-    }
-  ],
-  "favoritos": []
+  "favoritos": [],
+  "ciclovias": [],
+  "estacoesBikeBH": [],
+  "quadrasBH": [],
+  "pistasSkateBH": []
 }

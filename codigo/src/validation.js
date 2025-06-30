@@ -31,7 +31,7 @@ async function matches(password, stored) {
 }
 function publicUser(user) {
   return Object.fromEntries(
-    ['id', 'login', 'nome', 'email', 'fotoPerfil'].map((key) => [key, user[key] || '']),
+    ['id', 'login', 'nome', 'sobrenome', 'email', 'fotoPerfil'].map((key) => [key, user[key] || '']),
   );
 }
 function validDate(value) {

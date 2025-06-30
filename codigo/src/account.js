@@ -2,6 +2,7 @@ const { clean, normalized, fail, validDate, image } = require('./validation');
 
 const accountFields = [
   'nome',
+  'sobrenome',
   'email',
   'telefone',
   'login',

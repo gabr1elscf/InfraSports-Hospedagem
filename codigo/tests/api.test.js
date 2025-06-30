@@ -39,7 +39,9 @@ async function request(route, method = 'GET', body, cookie) {
 before(async () => {
   directory = fs.mkdtempSync(path.join(os.tmpdir(), 'infrasports-api-'));
   dbFile = path.join(directory, 'db.json');
-  fs.copyFileSync(path.join(__dirname, '../db/conteudo.json'), dbFile);
+  const fixture = JSON.parse(fs.readFileSync(path.join(__dirname, '../db/conteudo.json')));
+  fixture.users.push({ id: 'legacy-test', username: 'usuario1', password: 'senha123', nome: 'Nome Sobrenome Legado' });
+  fs.writeFileSync(dbFile, JSON.stringify(fixture));
   server = createApp({
     dbFile,
     mailDir: path.join(directory, 'outbox'),
@@ -56,7 +58,7 @@ after(async () => {
 test('migração preserva dados e permite login nos formatos legados sem expor senhas', async () => {
   const original = JSON.parse(fs.readFileSync(path.join(__dirname, '../db/conteudo.json')));
   const migrated = JSON.parse(fs.readFileSync(dbFile));
-  assert.equal(migrated.users.length, original.users.length);
+  assert.equal(migrated.users.length, original.users.length + 1);
   assert.equal(migrated.treinos.length, original.treinos.length);
   assert.equal(migrated.espacos.length, original.espacos.length);
   for (const user of migrated.users) {
@@ -67,6 +69,8 @@ test('migração preserva dados e permite login nos formatos legados sem expor s
   const oldLogin = await request('/api/login', 'POST', { login: 'usuario1', senha: 'senha123' });
   assert.equal(oldLogin.status, 200);
   assert.equal(oldLogin.body.usuario.login, 'usuario1');
+  assert.equal(oldLogin.body.usuario.nome, 'Nome');
+  assert.equal(oldLogin.body.usuario.sobrenome, 'Sobrenome Legado');
   assert.equal((await request('/api/users')).status, 404);
   assert.equal((await request('/db/conteudo.json')).status, 404); // HTML 404 is tested separately below.
 });
@@ -187,8 +191,8 @@ test('avaliações vinculadas ao local, média correta e controle por usuário',
   assert.ok(
     (await request('/api/locais')).body.some((local) => local.id === spaceId && local.coordenadas),
   );
-  assert.equal((await request('/api/quadrasBH')).body.length, 3);
-  assert.equal((await request('/api/pistasSkateBH')).body.length, 3);
+  assert.equal((await request('/api/quadrasBH')).body.length, 0);
+  assert.equal((await request('/api/pistasSkateBH')).body.length, 0);
 });
 test('favoritos são idempotentes, particulares e persistentes', async () => {
   for (let i = 0; i < 2; i++)

@@ -29,7 +29,7 @@ module.exports = function registerCommunity(app, context) {
       return next(fail(409, 'Você já avaliou este local.'));
     Object.assign(review, {
       id: crypto.randomUUID(),
-      nome: req.user.nome || req.user.login,
+      nome: [req.user.nome, req.user.sobrenome].filter(Boolean).join(' ') || req.user.login,
       comentario: clean(body.comentario, 3000),
       estrelas: body.estrelas,
     });

@@ -10,6 +10,7 @@ Infra.ready.then(async () => {
   const preview = document.getElementById('preview');
   const fields = [
     'nome',
+    'sobrenome',
     'dataNascimento',
     'email',
     'telefone',
@@ -27,9 +28,10 @@ Infra.ready.then(async () => {
   const today = new Date();
   form.elements.dataNascimento.max = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   function summary(profile) {
-    document.getElementById('nome-resumo').textContent = profile.nome || profile.login;
+    const fullName = [profile.nome, profile.sobrenome].filter(Boolean).join(' ');
+    document.getElementById('nome-resumo').textContent = fullName || profile.login;
     document.getElementById('login-resumo').textContent = `@${profile.login}`;
-    document.getElementById('iniciais-perfil').textContent = (profile.nome || profile.login)
+    document.getElementById('iniciais-perfil').textContent = (fullName || profile.login)
       .trim()
       .split(/\s+/)
       .map((part) => part[0])

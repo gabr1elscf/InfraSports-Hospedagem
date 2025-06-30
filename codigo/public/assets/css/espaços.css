@@ -99,6 +99,8 @@
 }
 .category-badge {
   display: inline-flex;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   align-items: center;
   padding: 5px 10px;
   font-size: 10px;

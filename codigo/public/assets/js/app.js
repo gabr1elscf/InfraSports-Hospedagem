@@ -221,16 +221,19 @@ window.Infra = (() => {
   function updateAccountLink() {
     const account = document.querySelector('[data-account-link]');
     if (!account) return;
+    const displayName = usuario
+      ? (usuario.nome || '').trim().split(/\s+/)[0] || usuario.login
+      : 'Conta';
     const icon = element('i', null, 'fa-solid fa-user');
     icon.setAttribute('aria-hidden', 'true');
     account.replaceChildren(
       icon,
-      element('span', usuario ? usuario.nome || usuario.login : 'Conta'),
+      element('span', displayName),
     );
     account.href = url(usuario ? 'páginas/perfil.html' : 'páginas/login.html');
     account.title = usuario ? 'Visualizar e editar meu perfil' : 'Entrar na sua conta';
     if (usuario) {
-      account.setAttribute('aria-label', `Meu perfil — ${usuario.nome || usuario.login}`);
+      account.setAttribute('aria-label', `Meu perfil — ${[usuario.nome, usuario.sobrenome].filter(Boolean).join(' ') || usuario.login}`);
       if (usuario.fotoPerfil) {
         const avatar = element('img', null, 'avatar');
         avatar.src = imagePath(usuario.fotoPerfil);

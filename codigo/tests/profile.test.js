@@ -99,6 +99,7 @@ test('perfil salva todos os dados cadastrais e preserva a outra conta', async ()
   const payload = {
     versao: 0,
     nome: 'Nome atualizado',
+    sobrenome: 'Sobrenome de teste',
     email: 'novo@example.test',
     login: 'novo.perfil',
     telefone: '(31) 99999-1234',
@@ -116,11 +117,14 @@ test('perfil salva todos os dados cadastrais e preserva a outra conta', async ()
   assert.equal(updated.body.perfil.versao, 1);
   assert.equal(updated.body.perfil.telefone, payload.telefone);
   assert.equal(updated.body.usuario.nome, payload.nome);
+  assert.equal(updated.body.usuario.sobrenome, payload.sobrenome);
+  assert.equal(updated.body.perfil.sobrenome, payload.sobrenome);
   assert.equal(updated.body.perfil.passwordHash, undefined);
   const stored = JSON.parse(fs.readFileSync(dbFile));
   const own = stored.users.find((user) => user.id === owner.id);
   for (const key of [
     'nome',
+    'sobrenome',
     'email',
     'login',
     'telefone',

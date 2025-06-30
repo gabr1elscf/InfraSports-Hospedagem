@@ -54,15 +54,19 @@
             </div>
             <div class="field-grid">
               <div class="field">
-                <label for="nome">Nome completo</label
+                <label for="nome">Nome</label
                 ><input
                   id="nome"
                   type="text"
                   name="nome"
                   required
-                  autocomplete="name"
+                  autocomplete="given-name"
                   placeholder="Como você se chama?"
                 />
+              </div>
+              <div class="field">
+                <label for="sobrenome">Sobrenome</label>
+                <input id="sobrenome" name="sobrenome" type="text" maxlength="200" autocomplete="family-name" placeholder="Seu sobrenome" />
               </div>
               <div class="field">
                 <label for="dataNascimento">Data de nascimento</label

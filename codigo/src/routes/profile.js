@@ -79,9 +79,9 @@ module.exports = function registerProfile(app, context) {
       if (Object.hasOwn(user, 'favoriteSport') && changes.esporte != null)
         user.favoriteSport = changes.esporte;
       if (Object.hasOwn(user, 'phone') && changes.telefone != null) user.phone = changes.telefone;
-      if (changes.nome != null)
+      if (changes.nome != null || changes.sobrenome != null)
         for (const review of db.get('avaliacoes').filter({ usuarioId: user.id }).value())
-          review.nome = user.nome;
+          review.nome = [user.nome, user.sobrenome].filter(Boolean).join(' ');
       write();
       if (emailChanged || loginChanged || passwordChanged) {
         for (const [token, session] of sessions)

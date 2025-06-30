@@ -11,6 +11,11 @@ function createRepository(options = {}) {
   for (const key of [...collections, 'users', 'avaliacoes', 'treinos', 'favoritos'])
     state[key] ||= [];
   for (const user of state.users) {
+    if (!Object.hasOwn(user, 'sobrenome')) {
+      const [name = '', ...surname] = (user.nome || '').trim().split(/\s+/);
+      user.nome = name;
+      user.sobrenome = surname.join(' ');
+    }
     user.login ||= user.usuario || user.username;
     const password = user.senha || user.password;
     if (password && !user.passwordHash) {

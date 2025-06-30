@@ -4,10 +4,26 @@ Infra.ready.then(() => {
   const status = document.getElementById('mensagem');
   const input = document.getElementById('imagem');
   const preview = document.getElementById('preview');
+  const type = document.getElementById('tipo');
+  const customType = document.getElementById('tipo-personalizado');
+  const customField = document.getElementById('campo-tipo-personalizado');
+  function syncType() {
+    const custom = type.value === 'Outro';
+    customField.hidden = !custom;
+    customType.disabled = !custom;
+    customType.required = custom;
+    customType.setCustomValidity(
+      custom && !customType.value.trim() ? 'Informe o tipo de espaço.' : '',
+    );
+  }
+  type.addEventListener('change', syncType);
+  customType.addEventListener('input', syncType);
+  syncType();
   Infra.preview(input, preview, status);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const button = form.querySelector('button[type="submit"]');
+    syncType();
     if (button.disabled || !form.reportValidity()) return;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
@@ -17,7 +33,7 @@ Infra.ready.then(() => {
       const local = {
         nome: value('nome'),
         localizacao: value('endereco'),
-        tipo: value('tipo'),
+        tipo: type.value === 'Outro' ? customType.value.trim() : type.value,
         descricao: value('descricao'),
         horario_funcionamento: value('horario'),
         contato: value('contato'),
@@ -35,6 +51,7 @@ Infra.ready.then(() => {
       }
       const result = await Infra.api('espacos', { method: 'POST', body: JSON.stringify(local) });
       form.reset();
+      syncType();
       preview.style.display = 'none';
       preview.removeAttribute('src');
       Infra.message(status, 'Local cadastrado com sucesso!');
