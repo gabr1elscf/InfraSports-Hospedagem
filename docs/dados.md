@@ -40,3 +40,9 @@ Use backup antes de migrar. Não inclua contas reais, mensagens de recuperação
 ## Remoção de avaliação pelo autor
 
 O ID em `avaliacoes.usuarioId` define quem pode excluir o registro. A remoção individual não altera o espaço, favoritos, contas ou avaliações de outras pessoas. A média comunitária é calculada sobre os registros restantes. A unicidade por pessoa/local permite nova publicação após remover a anterior.
+
+## Coordenadas dos espaços cadastrados no mapa
+
+Os sete espaços iniciais do catálogo possuem coordenadas representativas do local em `espacos[].coordenadas`, no formato `[latitude, longitude]`. Esses valores permitem criar os marcadores da categoria de espaços cadastrados. Foram restauradas as posições previamente verificadas dos mesmos locais, preservando os demais campos. Não são coordenadas de uma entrada específica nem percursos de navegação.
+
+Novos cadastros sem coordenadas continuam identificados na lista como posição não informada; o sistema não atribui uma localização fictícia. Informe as duas coordenadas no cadastro para exibir o marcador.

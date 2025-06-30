@@ -154,6 +154,7 @@ Infra.domReady.then(async () => {
     }
     return content;
   }
+  let selection = 0;
   function show(local) {
     if (!local) {
       Infra.message(status, 'Local não encontrado. Tente outro nome.', true);
@@ -169,8 +170,13 @@ Infra.domReady.then(async () => {
       }
       return;
     }
+    const request = ++selection;
+    map.stop();
+    map.closePopup();
+    const wasActive = active.has(local.tipo);
     active.add(local.tipo);
     groups[local.tipo].addTo(map);
+    if (!wasActive) updateMarkers();
     categoryInputs.get(local.tipo).checked = true;
     map.invalidateSize({ pan: true, debounceMoveend: true });
     if (entry.line)
@@ -179,9 +185,10 @@ Infra.domReady.then(async () => {
         maxZoom: 16,
         animate: !reducedMotion,
       });
-    else map.setView(entry.marker.getLatLng(), 16, { animate: !reducedMotion });
-    updateMarkers();
-    cluster.zoomToShowLayer(entry.marker, () => entry.marker.openPopup());
+    else map.setView(entry.marker.getLatLng(), 16, { animate: false });
+    cluster.zoomToShowLayer(entry.marker, () => {
+      if (request === selection && active.has(local.tipo)) entry.marker.openPopup();
+    });
     document
       .querySelectorAll('.map-result')
       .forEach((button) =>
@@ -247,7 +254,7 @@ Infra.domReady.then(async () => {
       Infra.message(status, 'Digite o nome de um local.');
       return;
     }
-    show(locals.find((local) => Infra.normalize(local.nome).includes(query)));
+    show(locals.find((local) => active.has(local.tipo) && Infra.normalize(local.nome).includes(query)));
   });
   try {
     // A falha no carregamento de avaliações não impede a exibição dos locais.

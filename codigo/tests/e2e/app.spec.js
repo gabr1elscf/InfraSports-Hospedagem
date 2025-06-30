@@ -614,3 +614,43 @@ test('excluir a própria avaliação nos detalhes e na página de avaliações',
   const stored = await (await page.request.get(`/api/avaliacoes?localTipo=espacos&localId=${space.id}`)).json();
   expect(stored.map(review => review.id)).toEqual([theirs.id]);
 });
+
+
+test('locais cadastrados aparecem como marcadores e respeitam os filtros do mapa', async ({ page }) => {
+  const spaces = await (await page.request.get('/api/espacos')).json();
+  expect(spaces.length).toBeGreaterThan(0);
+  for (const space of spaces) {
+    expect(space.coordenadas).toHaveLength(2);
+    expect(space.coordenadas.every(Number.isFinite)).toBe(true);
+  }
+  await page.goto('/páginas/mapa.html?categoria=espacos');
+  const category = page.locator('#filtros-mapa input[value=espacos]');
+  await expect(category).toBeChecked();
+  await expect(page.locator('#quantidade-mapa')).toHaveText(String(spaces.length));
+  await expect(page.locator('#locais-mapa')).not.toContainText('Posição ainda não informada');
+  const markerCount = () => page.locator('.leaflet-marker-icon').evaluateAll(icons =>
+    icons.reduce((sum, icon) => sum + (icon.classList.contains('sport-cluster')
+      ? Number(icon.textContent) : icon.classList.contains('sport-marker') ? 1 : 0), 0));
+  await expect.poll(markerCount).toBe(spaces.length);
+  await category.uncheck();
+  await expect(page.locator('#quantidade-mapa')).toHaveText('0');
+  await expect.poll(markerCount).toBe(0);
+  await page.locator('#search-input').fill(spaces[0].nome);
+  await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+  await expect(category).not.toBeChecked();
+  await expect.poll(markerCount).toBe(0);
+  await page.locator('#search-input').fill('');
+  await category.check();
+  await page.getByRole('button', { name: 'Visão geral', exact: true }).click();
+  await expect.poll(markerCount).toBe(spaces.length);
+  for (const space of spaces) {
+    await page.locator('#search-input').fill(space.nome);
+    await page.getByRole('button', { name: 'Buscar', exact: true }).click();
+    const popup = page.locator('.leaflet-popup-content').filter({ hasText: space.nome });
+    await expect(popup).toBeVisible();
+    await expect(popup.getByRole('link', { name: 'Ver detalhes', exact: true }))
+      .toHaveAttribute('href', new RegExp(`id=${space.id}$`));
+  }
+  await category.uncheck();
+  await expect.poll(markerCount).toBe(0);
+});

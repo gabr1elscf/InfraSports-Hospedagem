@@ -12,7 +12,7 @@ npm run docs:check
 
 ## Cobertura
 
-A suíte atual contém 17 testes de API e 12 cenários de interface executados em quatro configurações de navegador, totalizando 48 execuções de interface. Como registro histórico, na revisão de 15/12/2026 passaram os 60 testes existentes naquela data. A conferência adicional do mapa real registrou 23 folhas com resposta HTTP 200; isso registra aquela execução, sem garantir disponibilidade futura do serviço externo.
+A suíte atual contém 17 testes de API e 13 cenários de interface executados em quatro configurações de navegador, totalizando 52 execuções de interface. Como registro histórico, na revisão de 15/12/2026 passaram os 60 testes existentes naquela data. A conferência adicional do mapa real registrou 23 folhas com resposta HTTP 200; isso registra aquela execução, sem garantir disponibilidade futura do serviço externo.
 
 `npm run check` verifica sintaxe JavaScript, JSON, referências locais HTML/CSS, IDs e scripts duplicados. `npm test` executa 17 testes de integração em `api.test.js` e `profile.test.js`: autenticação, validações, autorização, persistência, relações, recuperação, privacidade, senha atual e concorrência do perfil.
 
@@ -35,3 +35,7 @@ Testes automatizados não garantem ausência de todos os erros, disponibilidade 
 ## Cobertura da exclusão de avaliações
 
 A integração verifica sessão obrigatória, proibição de excluir avaliação alheia mesmo enviando ID de outro usuário no corpo, persistência, ID inexistente, exclusão repetida, recálculo de média, preservação de outras avaliações e nova publicação após excluir. O cenário de interface cobre detalhes e página Avaliar, cancelamento, falha de rede com nova tentativa, ocultação para visitantes e outras contas, confirmação e persistência após recarregar. Todos usam bases temporárias.
+
+## Marcadores dos locais cadastrados
+
+O cenário de regressão verifica coordenadas válidas dos espaços do catálogo, contagem dos marcadores e agrupamentos, ocultação e reexibição ao alternar a categoria e abertura dos detalhes de cada local. Buscar um local de uma categoria desmarcada não reativa o filtro automaticamente. As folhas do mapa são simuladas para testar esses comportamentos sem requisições repetitivas ao provedor.
